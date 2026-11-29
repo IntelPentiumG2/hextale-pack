@@ -28,12 +28,13 @@ rune-less gear is converted.
 ## Inventory and decision
 
 Tool stats are speed / attack bonus / durability (sword hit = 1 + bonus + sword damage). SG reference (fork data):
-diamond main = speed 8, attack 3, durability 1561, armour 3/8/6/3 toughness 8 (SG scale) ; netherite is a coating
-(x1.125 speed, x1.333 damage, x1.3 durability, +4 toughness, +1 knockback res., fireproof).
+diamond main = speed 8, attack 3, durability 1561; netherite is only a coating (x1.125 speed, x1.333 damage,
+x1.3 durability, +4 toughness, +1 knockback res., fireproof). The tuned targets below are vanilla-equivalent numbers
+(iron/diamond/netherite); assembled SG tool stats (rod/tip/binding) were not compared.
 
 | Item | Stats (defaults) | Special effects | SG can reproduce? | Decision |
 |---|---|---|---|---|
-| Hexsteel sword/pickaxe/axe/shovel/hoe | 8.5 / 3.5 / 2000, sword +3, diamond mining level, ench 10 | none, no runes | yes: plain material stats | **Convert**: SG material `hexsteel` (main, rod, tip) at about diamond (speed 8.5, attack 3, 1700, harvest tier diamond); remove the five HexTale recipes, hide the items, keep loot strip |
+| Hexsteel sword/pickaxe/axe/shovel/hoe | 8.5 / 3.5 / 2000, sword +3, diamond mining level, ench 10 | none, no runes | yes: plain material stats | **Convert**: SG material `hexsteel` (main, rod, tip) at about diamond (speed 8.5, attack 3, 1700, harvest tier diamond); remove the five HexTale recipes and hide the items after checking that no HexTale recipe, quest or research consumes hexsteel gear (not checked) |
 | Hexsteel helmet/chest/legs/boots | 3/8/6/3, toughness 2.5, durability x35, ench 10 | none | yes | **Convert**: same SG `hexsteel` material, armour = diamond (toughness a bit above) |
 | Hextech pickaxe (runed / refined / radiant / riftforged) | L1 8.5/3/1600 iron level; L2 11/4/2400 diamond; L3 14/5/3200 netherite; L4 20/6/6000; L3+ fireproof | 1-4 rune slots (pickaxe runes: Smelting, Forge, Gemstone, Fertility, Drill, Erosion, Motor, Magnet, Insight, Passage, Quake...), Tempering/Mending in `damageItem`, right-click power runes, cooldowns | partly (Drill ~ `multi_break`, Magnet ~ `item_magnet`, Fertility ~ Fortune, Mending ~ `self_repair`), but not the rune slots, stars, right-click powers or the altar ladder | **Keep, tune**: L1 6.5/2/900 (iron), L2 8/3/1561 (diamond), L3 9/4/2031 (netherite), L4 10/5/2600; rune numbers per `hextale-runes.toml` proposal |
 | Hextech axe / shovel / sword (4 levels) | same levels; sword hit L1 7.5, L2 9, L3 10.5, L4 14 | tool runes (Gravity felling, Growth replant, Cache, Fertility, Chain Lightning, Spoils looting, Bleeding, Shockwave, Blink, Detonator, Whirlpool, Whirlwind, Anatomy...) | no (rune slots) | **Keep, tune** with the same `hextechTools.levelN` values; `swordDamage` L1 3, L2 3, L3 3.5, L4 4 (hits 6/7/8.5/10) |
@@ -51,10 +52,10 @@ diamond main = speed 8, attack 3, durability 1561, armour 3/8/6/3 toughness 8 (S
 These are datapack JSON in the pack (`kubejs/data/<ns>/silentgear_materials/`), no Java.
 
 ## Pack fixes this needs (instance, not the fork)
-- 13 HexTale recipes consume vanilla iron/golden gear (`hex_crafting/hextech_{pickaxe,axe,shovel,sword}`,
-  `bulwark_*`, `infusion/refined_bulwark_*`, `infusion/radiant_bulwark_*` (golden), `infusion/hex_sawmill`); HardStart
-  removes vanilla gear recipes and none of these is in `gear_retargets.js`, so the hextech tool and Bulwark lines are
-  not craftable in the pack now. Retarget them to `#minecraft:pickaxes` etc. (an SG tool is consumed) or to an SG
+- 17 HexTale recipes consume vanilla iron/golden gear (`hex_crafting/hextech_{pickaxe,axe,shovel,sword}` 4,
+  `hex_crafting/bulwark_*` 4, `infusion/refined_bulwark_*` 4, `infusion/radiant_bulwark_*` 4 (golden),
+  `infusion/hex_sawmill` 1); HardStart removes vanilla gear recipes and none of these is in `gear_retargets.js`, so by
+  inspection (not run in game) the hextech tool and Bulwark lines are not craftable in the pack now. Retarget them to `#minecraft:pickaxes` etc. (an SG tool is consumed) or to an SG
   part. Verify with HardStart's `tools/scan_vanilla_gear.py --verify`.
 - Stats above go into `config/hextale-startup.toml` (needs a restart, same file on clients) and
   `config/hextale-runes.toml` (server, synced).

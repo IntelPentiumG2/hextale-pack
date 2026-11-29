@@ -1,15 +1,17 @@
 # Proposed pack values for config/hextale-runes.toml (not applied). Only the changed keys; merge into the generated file.
 # Ladder: furnace 1.00x, steam 1.33x, LV 1.5x, MV 2x, HV 3.33x, EV 4x (cap). Rune strength ignores the tool's tier, so
 # each value is tuned for the earliest holder that takes it: Hex Furnace (M1, 3 runes), runed pickaxe (1 rune),
-# refined (2), radiant (3, M4), Hex Foundry (M4). Magic stays below tech.
+# refined (2), radiant (3, M4), Hex Foundry (M4). Magic stays below tech. Products below exclude an enchanted Fortune,
+# which the pack allows separately on any pickaxe.
 
 [pickaxe]
-	# Fertility adds Fortune levels on top of an enchanted Fortune (III + III = VI, ~3.6x raw ore): +1 at most.
-	fortune = [1, 1, 1, 1]
+	# Fertility adds Fortune levels on top of an enchanted Fortune (III + III = VI, ~3.6x raw ore). +1 level only at
+	# 3 stars (a 3-star chapter II scroll is the rarest find); 0 = off.
+	fortune = [0, 0, 1, 1]
 	# Forge multiplies every ore drop after Fortune: at most +15 %.
 	rich = [0.05, 0.1, 0.15, 0.15]
-	# In-field smelting is a convenience; extra piece at most 20 % (steam rung 1.33x).
-	smeltBonus = [0.0, 0.1, 0.2, 0.2]
+	# In-field smelting is a convenience; extra piece at most 10 %.
+	smeltBonus = [0.0, 0.05, 0.1, 0.1]
 	# Gemstone: rarer, and never diamonds (the rune cannot see the tool tier); emeralds only from 2 stars.
 	gems = [0.005, 0.01, 0.015, 0.015]
 	gemTable1 = [70, 30, 0, 0]
@@ -18,12 +20,13 @@
 	gemTable4 = [50, 30, 20, 0]
 
 [furnace]
-	# M1 holder: 3 stars = the steam rung (1.33x), never above.
-	moreIngots = [0.1, 0.2, 0.33, 0.33]
+	# M1 holder. Worst stack at M1: 1-rune pickaxe Forge 1.15 x furnace Forge 1.15 = 1.32x (steam rung 1.33x).
+	moreIngots = [0.05, 0.1, 0.15, 0.15]
 
 [foundry]
-	# M4 holder: 3 stars = the LV rung (1.5x), below the MV/HV machines.
-	moreIngots = [0.2, 0.35, 0.5, 0.5]
+	# M4 holder. Worst stack at M4: radiant pickaxe Fertility +1 (1.33x without a Fortune enchant) x Forge 1.15
+	# x foundry 1.3 = 1.99x (MV rung 2x; the M4 key is the HV digital circuit, so it stays below the tier).
+	moreIngots = [0.1, 0.2, 0.3, 0.3]
 	# Stone, sand and gravel -> iron/copper/gold nuggets: a trickle, not an ore-free metal farm.
 	nugget = [0.01, 0.02, 0.03, 0.03]
 
