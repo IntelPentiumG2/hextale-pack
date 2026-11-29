@@ -34,7 +34,7 @@ public enum PlateRune implements HolderRune {
     public static final int HEIGHT = 6;
     public static final int[] EXTRA_HEIGHT = {3, 6, 10, 18};
     /** Rising speed, blocks a tick, by Motor's strength (index 0 = without it). */
-    private static final float[] SPEED = {0.22F, 0.28F, 0.34F, 0.42F, 0.5F};
+    static final float[] SPEED = {0.22F, 0.28F, 0.34F, 0.42F, 0.5F};
     /** Ticks of Slow Falling after leaving the column, by strength. */
     public static final int[] FLOAT_TICKS = {40, 80, 120, 160};
 

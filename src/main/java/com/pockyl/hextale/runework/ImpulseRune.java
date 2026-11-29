@@ -33,11 +33,11 @@ public enum ImpulseRune implements HolderRune {
     /** Speed it is flung back with, against the arrow. */
     public static final double BANISH_BACK = 0.6;
     /** Upward speed of a throw, blocks a tick, by Shift's strength (index 0 = without it). */
-    private static final double[] UP = {1.0, 1.2, 1.4, 1.65, 1.95};
+    static final double[] UP = {1.0, 1.2, 1.4, 1.65, 1.95};
     /** Speed along the arrow, by Motor's strength. */
-    private static final double[] FORWARD = {0.45, 0.8, 1.1, 1.4, 1.8};
+    static final double[] FORWARD = {0.45, 0.8, 1.1, 1.4, 1.8};
     /** How far (sideways) an aimed plate throws, by Shift's strength. */
-    private static final int[] RANGE = {24, 32, 40, 48, 64};
+    static final int[] RANGE = {24, 32, 40, 48, 64};
 
     private final ComplexRune rune;
 

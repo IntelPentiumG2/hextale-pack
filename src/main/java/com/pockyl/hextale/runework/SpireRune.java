@@ -30,9 +30,9 @@ public enum SpireRune implements HolderRune {
     BEAM("light_fire");
 
     public static final int SLOTS = 2;
-    private static final int[] RADIUS = {4, 5, 6, 7, 8};
+    static final int[] RADIUS = {4, 5, 6, 7, 8};
     /** Ticks between two arcs, by strength. */
-    private static final int[] INTERVAL = {40, 30, 22, 15, 10};
+    static final int[] INTERVAL = {40, 30, 22, 15, 10};
     /** More creatures struck by one arc. */
     public static final int[] FORKS = {1, 2, 3, 4};
     /** Extra damage on a creature at full health. */

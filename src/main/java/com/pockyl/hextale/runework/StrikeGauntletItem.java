@@ -57,13 +57,13 @@ public class StrikeGauntletItem extends HextechToolItem {
     public static final float FIST_DAMAGE = 12;
     public static final float FIST_SPEED = 1.2F;
     /** What a full swing deals to the creatures round the target, and how far round. */
-    public static final float AREA_DAMAGE = 7;
+    public static float AREA_DAMAGE = 7;
     public static final double AREA_RADIUS = 3;
     /** Damage of the shockwave by stage. */
     public static final float[] WAVE_DAMAGE = {5, 8, 12};
     /** How far the shockwave reaches by stage, and its push. */
     public static final double[] WAVE_REACH = {4, 5.5, 7};
-    private static final double[] WAVE_PUSH = {0.8, 1.3, 1.9};
+    static final double[] WAVE_PUSH = {0.8, 1.3, 1.9};
     /** Blocks harder than this are left alone (obsidian and the like). */
     public static final float MAX_HARDNESS = 10;
     private static final double BLOCK_REACH = 4.5;

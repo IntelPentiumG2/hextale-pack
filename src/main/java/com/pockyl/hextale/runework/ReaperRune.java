@@ -36,9 +36,9 @@ public enum ReaperRune implements HolderRune {
 
     public static final int SLOTS = 3;
     /** Blocks around the reaper it reaps, by strength. */
-    private static final int[] RADIUS = {4, 5, 6, 7, 8};
+    static final int[] RADIUS = {4, 5, 6, 7, 8};
     /** Ticks between two whirls, by strength. */
-    private static final int[] INTERVAL = {16, 12, 9, 6, 4};
+    static final int[] INTERVAL = {16, 12, 9, 6, 4};
     public static final float[] BONEMEAL = {0.15F, 0.25F, 0.35F, 0.45F};
     public static final float[] MORE = {0.15F, 0.25F, 0.35F, 0.45F};
     public static final float[] GOLDEN = {0.01F, 0.02F, 0.03F, 0.04F};

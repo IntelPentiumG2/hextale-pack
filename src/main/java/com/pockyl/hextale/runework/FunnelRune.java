@@ -30,7 +30,7 @@ public enum FunnelRune implements HolderRune {
 
     public static final int SLOTS = 2;
     /** Blocks around the funnel it swallows deaths in, by strength. */
-    private static final int[] RADIUS = {4, 5, 6, 7, 8};
+    static final int[] RADIUS = {4, 5, 6, 7, 8};
     /** The largest radius any funnel has (the index looks this far). */
     public static final int MAX_RADIUS = 8;
     public static final float[] EXPERIENCE = {1.25F, 1.5F, 1.75F, 2.0F};

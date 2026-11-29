@@ -74,7 +74,7 @@ public enum ToolRune implements HolderRune {
 
     /** Chance of Haste per block (shared with the pickaxe's). */
     public static final float[] HASTE_CHANCE = {0.04F, 0.07F, 0.10F, 0.13F};
-    public static final int HASTE_TICKS = 160;
+    public static int HASTE_TICKS = 160;
     public static final float[] MEND = {0.10F, 0.18F, 0.25F, 0.32F};
     public static final int[] TREE = {32, 64, 128, 256};
     public static final float[] FREE_SAPLING = {0.25F, 0.5F, 0.75F, 1.0F};
@@ -96,8 +96,8 @@ public enum ToolRune implements HolderRune {
     public static final float[] BACK_BONUS = {0.25F, 0.4F, 0.6F, 0.8F};
     /** Anatomy: what every {@link #ANATOMY_KILLS} kills of a kind add to blows against that kind, and where it stops. */
     public static final float[] ANATOMY_STEP = {0.01F, 0.02F, 0.03F, 0.04F};
-    public static final int ANATOMY_KILLS = 10;
-    public static final float ANATOMY_CAP = 0.3F;
+    public static int ANATOMY_KILLS = 10;
+    public static float ANATOMY_CAP = 0.3F;
     /** Bleeding: chance a blow opens a wound, and how long it bleeds (ticks). */
     public static final float[] BLEED_CHANCE = {0.2F, 0.3F, 0.4F, 0.5F};
     public static final int[] BLEED_TICKS = {60, 80, 100, 120};

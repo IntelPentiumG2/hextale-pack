@@ -58,41 +58,43 @@ import com.pockyl.hextale.world.WorldEdits;
  * #amount} tells the book and JEI the number behind each strength.
  */
 public final class PickaxeEffects {
-    private static final float[] SMELT_BONUS = {0F, 0.2F, 0.4F, 0.6F};
-    private static final float[] SMELT_XP = {0.5F, 1.0F, 1.5F, 2.0F};
-    private static final float[] TEMPER = {0.35F, 0.55F, 0.75F, 0.9F};
-    private static final float[] HARD_SPEED = {1.25F, 1.5F, 2.0F, 2.5F};
-    private static final int[] VEIN = {8, 16, 32, 64};
-    private static final int[] REVEAL_RADIUS = {6, 10, 14, 18};
-    private static final int[] REVEAL_SECONDS = {8, 12, 16, 20};
-    private static final int[] REVEAL_COOLDOWN = {240, 180, 120, 80};
-    private static final int[] AREA_RADIUS = {1, 1, 2, 2};
-    private static final int[] AREA_DEPTH = {1, 2, 1, 2};
-    private static final float[] RICH = {0.15F, 0.3F, 0.45F, 0.6F};
-    private static final float[] GEMS = {0.015F, 0.03F, 0.05F, 0.07F};
-    private static final float[] MOTOR = {1.3F, 1.6F, 2.0F, 2.5F};
-    private static final int[] MAGNET = {4, 7, 10, 13};
-    private static final int[] TUNNEL_DEPTH = {5, 8, 12, 16};
-    private static final int[] TUNNEL_COOLDOWN = {100, 80, 60, 40};
-    private static final int[] QUAKE_RADIUS = {2, 3, 4, 5};
-    private static final int[] QUAKE_COOLDOWN = {120, 100, 80, 60};
+    static final float[] SMELT_BONUS = {0F, 0.2F, 0.4F, 0.6F};
+    static final float[] SMELT_XP = {0.5F, 1.0F, 1.5F, 2.0F};
+    static final float[] TEMPER = {0.35F, 0.55F, 0.75F, 0.9F};
+    static final float[] HARD_SPEED = {1.25F, 1.5F, 2.0F, 2.5F};
+    static final int[] VEIN = {8, 16, 32, 64};
+    static final int[] REVEAL_RADIUS = {6, 10, 14, 18};
+    static final int[] REVEAL_SECONDS = {8, 12, 16, 20};
+    static final int[] REVEAL_COOLDOWN = {240, 180, 120, 80};
+    static final int[] AREA_RADIUS = {1, 1, 2, 2};
+    static final int[] AREA_DEPTH = {1, 2, 1, 2};
+    static final float[] RICH = {0.15F, 0.3F, 0.45F, 0.6F};
+    static final float[] GEMS = {0.015F, 0.03F, 0.05F, 0.07F};
+    static final float[] MOTOR = {1.3F, 1.6F, 2.0F, 2.5F};
+    static final int[] MAGNET = {4, 7, 10, 13};
+    static final int[] TUNNEL_DEPTH = {5, 8, 12, 16};
+    static final int[] TUNNEL_COOLDOWN = {100, 80, 60, 40};
+    static final int[] QUAKE_RADIUS = {2, 3, 4, 5};
+    static final int[] QUAKE_COOLDOWN = {120, 100, 80, 60};
     /** Gem odds out of 100 by strength: amethyst, lapis, emerald, diamond. */
     /** Ore experience is multiplied by 1 + this; stone gives a point now and then. */
-    private static final float[] RADIANCE_ORE = {0.5F, 1.0F, 1.5F, 2.0F};
-    private static final float[] RADIANCE_STONE = {0.03F, 0.05F, 0.07F, 0.09F};
-    private static final float[] FEED = {0.06F, 0.09F, 0.12F, 0.15F};
+    static final float[] RADIANCE_ORE = {0.5F, 1.0F, 1.5F, 2.0F};
+    static final float[] RADIANCE_STONE = {0.03F, 0.05F, 0.07F, 0.09F};
+    static final float[] FEED = {0.06F, 0.09F, 0.12F, 0.15F};
     /** Air given back under water per block, in ticks. */
-    private static final int[] BREATH_AIR = {30, 45, 60, 80};
-    private static final int[] NIGHT_SIGHT = {300, 500, 800, 1200};
-    private static final int[] FIRE_SHIELD = {120, 200, 300, 400};
-    private static final float[] WISP = {0.10F, 0.20F, 0.30F, 0.40F};
+    static final int[] BREATH_AIR = {30, 45, 60, 80};
+    static final int[] NIGHT_SIGHT = {300, 500, 800, 1200};
+    static final int[] FIRE_SHIELD = {120, 200, 300, 400};
+    static final float[] WISP = {0.10F, 0.20F, 0.30F, 0.40F};
+    /** Fortune level Fertility rerolls the drops with, by strength (0: off). */
+    static final int[] FORTUNE = {1, 2, 3, 4};
     /** Light at the digging spot this dark or darker counts as "the dark". */
     private static final int DARK = 7;
-    private static final int[][] GEM_TABLE = {{60, 25, 12, 3}, {50, 25, 17, 8}, {40, 25, 22, 13}, {30, 25, 25, 20}};
+    static final int[][] GEM_TABLE = {{60, 25, 12, 3}, {50, 25, 17, 8}, {40, 25, 22, 13}, {30, 25, 25, 20}};
     /** Blocks harder than this count as hard stone for Tempering (deepslate is 3). */
-    private static final float HARD = 2.9F;
+    static float HARD = 2.9F;
     /** Tunnels take blocks up to this hardness (ores, deepslate; not obsidian). */
-    private static final float TUNNEL_HARDNESS = 5.0F;
+    static float TUNNEL_HARDNESS = 5.0F;
 
     /** Set while a pickaxe breaks extra blocks: their drops must not start another area or vein. */
     private static final ThreadLocal<Boolean> CHAINING = ThreadLocal.withInitial(() -> false);
@@ -135,7 +137,7 @@ public final class PickaxeEffects {
             case INSIGHT -> Integer.toString(REVEAL_RADIUS[i]);
             case CACHE -> "";
             case HASTE -> percent(ToolRune.HASTE_CHANCE[i]);
-            case FERTILITY -> HolderRune.roman(i + 1);
+            case FERTILITY -> HolderRune.roman(FORTUNE[i]);
             case RADIANCE -> "+" + percent(RADIANCE_ORE[i]);
             case BREATH -> percent(FEED[i]);
             case BANISHING -> HolderRune.seconds(NIGHT_SIGHT[i]);
@@ -224,8 +226,8 @@ public final class PickaxeEffects {
         }
         RandomSource random = level.getRandom();
         int fertility = runes.strength(PickaxeRune.FERTILITY);
-        if (fertility > 0) {
-            ToolEffects.rerollWithFortune(event, player, fertility);
+        if (fertility > 0 && FORTUNE[fertility - 1] > 0) {
+            ToolEffects.rerollWithFortune(event, player, FORTUNE[fertility - 1]);
         }
         int forge = runes.strength(PickaxeRune.FORGE);
         if (forge > 0 && ore) {
@@ -349,14 +351,15 @@ public final class PickaxeEffects {
     }
 
     private static ItemStack gem(RandomSource random, int[] odds) {
-        int roll = random.nextInt(100);
+        // Weights (out of 100 by default); a weight of 0 never comes up (all 0: an emerald).
+        int roll = random.nextInt(Math.max(1, odds[0] + odds[1] + odds[2] + odds[3]));
         if ((roll -= odds[0]) < 0) {
             return new ItemStack(Items.AMETHYST_SHARD, 1 + random.nextInt(2));
         }
         if ((roll -= odds[1]) < 0) {
             return new ItemStack(Items.LAPIS_LAZULI, 2 + random.nextInt(3));
         }
-        return new ItemStack(roll < odds[2] ? Items.EMERALD : Items.DIAMOND);
+        return new ItemStack(roll < odds[2] || odds[3] <= 0 ? Items.EMERALD : Items.DIAMOND);
     }
 
     /** Every drop with a furnace recipe comes out smelted; ores may give an extra piece; some of the furnace's experience. */

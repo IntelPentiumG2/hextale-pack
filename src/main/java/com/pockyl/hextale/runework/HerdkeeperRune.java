@@ -31,11 +31,11 @@ public enum HerdkeeperRune implements HolderRune {
 
     public static final int SLOTS = 3;
     /** Blocks around the Herdkeeper it reaches, by strength. */
-    private static final int[] RADIUS = {6, 8, 10, 12, 14};
+    static final int[] RADIUS = {6, 8, 10, 12, 14};
     /** Ticks between two tended animals, by strength. */
-    private static final int[] INTERVAL = {60, 48, 38, 30, 24};
+    static final int[] INTERVAL = {60, 48, 38, 30, 24};
     /** Ticks an animal rests after it was tended, by strength. */
-    private static final int[] REST = {6000, 4800, 3900, 3000, 2400};
+    static final int[] REST = {6000, 4800, 3900, 3000, 2400};
     public static final float[] MORE = {0.15F, 0.25F, 0.35F, 0.45F};
     public static final float[] EXPERIENCE = {0.25F, 0.4F, 0.55F, 0.7F};
     public static final float[] THRIFT = {0.2F, 0.35F, 0.5F, 0.6F};

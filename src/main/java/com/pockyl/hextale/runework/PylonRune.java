@@ -51,13 +51,13 @@ public enum PylonRune implements HolderRune {
     /** Chance a delivery leaves experience by the target (Radiance), by strength. */
     public static final float[] EXPERIENCE_CHANCE = {0.1F, 0.2F, 0.3F, 0.4F};
     /** Blocks around the pylon it gathers from, by strength. */
-    private static final int[] RADIUS = {6, 8, 10, 12, 16};
+    static final int[] RADIUS = {6, 8, 10, 12, 16};
     /** Blocks a link may span, gem to gem, by strength. */
-    private static final int[] RANGE = {8, 12, 16, 24, 32};
+    static final int[] RANGE = {8, 12, 16, 24, 32};
     /** Ticks between moves, by strength. */
-    private static final int[] INTERVAL = {30, 20, 12, 8, 4};
+    static final int[] INTERVAL = {30, 20, 12, 8, 4};
     /** Items per move, by strength. */
-    private static final int[] AMOUNT = {8, 16, 32, 48, 64};
+    static final int[] AMOUNT = {8, 16, 32, 48, 64};
 
     private final ComplexRune rune;
 

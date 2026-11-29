@@ -51,16 +51,16 @@ public final class ClothesEffects {
     private static final int STEAM = 0xDDE6EA;
 
     /** How often the robe's Mending works. */
-    public static final int MEND_TICKS = 200;
+    public static int MEND_TICKS = 200;
     /** How often, while walking, the boots' Pollen may find a plant. */
-    public static final int POLLEN_TICKS = 40;
+    public static int POLLEN_TICKS = 40;
     /** Ticks between two pulls of Magnet, and how fast things drift to the wearer (blocks per tick). */
     public static final int PULL_TICKS = 4;
     public static final double PULL_SPEED = 0.45;
     private static final int POLLEN_RADIUS = 3;
     private static final int DARK = 7;
     /** Blocks round the wearer in which Mirage makes the creatures hunting them lose the trail. */
-    public static final int MIRAGE_REACH = 16;
+    public static int MIRAGE_REACH = 16;
     private static final Map<Player, Vec3> LAST_STEP = new WeakHashMap<>();
     /** Server: the game tick each Mirage-cloaked player stays out of the creatures' minds until (or until they strike). */
     private static final Map<UUID, Long> CLOAKED = new java.util.HashMap<>();

@@ -87,6 +87,8 @@ public final class Hextale {
 
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
         container.registerConfig(ModConfig.Type.SERVER, com.pockyl.hextale.thevoid.boss.ProsectorConfig.SPEC, "hextale-prosector.toml");
+        container.registerConfig(ModConfig.Type.SERVER, com.pockyl.hextale.runework.RuneConfig.SPEC, "hextale-runes.toml");
+        com.pockyl.hextale.runework.RuneConfig.register(modBus);
         container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
     }
 

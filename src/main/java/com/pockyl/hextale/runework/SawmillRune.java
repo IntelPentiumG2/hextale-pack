@@ -36,9 +36,9 @@ public enum SawmillRune implements HolderRune {
 
     public static final int SLOTS = 3;
     /** Blocks around the sawmill it fells, by strength. */
-    private static final int[] RADIUS = {6, 8, 10, 12, 14};
+    static final int[] RADIUS = {6, 8, 10, 12, 14};
     /** Ticks between two saws, by strength. */
-    private static final int[] INTERVAL = {60, 44, 32, 22, 14};
+    static final int[] INTERVAL = {60, 44, 32, 22, 14};
     public static final float[] GROW = {0.2F, 0.35F, 0.5F, 0.65F};
     /** Fortune level the leaves fall with. */
     public static final int[] LEAF_FORTUNE = {1, 2, 3, 4};

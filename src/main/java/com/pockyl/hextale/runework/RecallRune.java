@@ -34,7 +34,7 @@ public enum RecallRune implements HolderRune {
     public static final int SECONDS = 5;
     public static final int[] MORE_SECONDS = {3, 7, 11, 19};
     /** Rest between recalls in ticks, by Haste's strength (index 0 = without it). */
-    private static final int[] REST = {600, 440, 320, 220, 140};
+    static final int[] REST = {600, 440, 320, 220, 140};
     /** Health mended on a recall, by strength. */
     public static final float[] MEND = {2, 3, 4, 6};
 

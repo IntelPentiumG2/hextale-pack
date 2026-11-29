@@ -85,7 +85,7 @@ public enum ClothesRune implements HolderRune {
     public static final int[] MIRAGE_TICKS = {60, 80, 100, 120};
     public static final int[] MIRAGE_COOLDOWN = {1200, 900, 600, 450};
     /** Mirage wakes when a blow leaves less than this share of health. */
-    public static final float MIRAGE_HEALTH = 0.4F;
+    public static float MIRAGE_HEALTH = 0.4F;
     /** Chance, every {@link ClothesEffects#POLLEN_TICKS} of walking, that a plant nearby gets bone meal. */
     public static final float[] POLLEN = {0.12F, 0.18F, 0.24F, 0.3F};
     /** Chance, each second, that one bad effect washes off. */

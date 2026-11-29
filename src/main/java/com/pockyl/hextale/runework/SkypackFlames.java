@@ -36,7 +36,7 @@ public final class SkypackFlames {
     /** Ticks between two crackles. */
     private static final int CRACKLE_TICKS = 20;
     /** The burn of one scorch. */
-    public static final float BURN = 2;
+    public static float BURN = 2;
     /** Half-width of the cone at the jets, and how much it widens per block. */
     private static final double MOUTH = 0.5;
     private static final double SPREAD = 0.45;

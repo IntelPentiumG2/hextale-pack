@@ -83,7 +83,7 @@ public final class ToolEffects {
     private static final int MIN_LEAVES = 4;
     private static final int MAX_LEAVES = 600;
     /** Blocks a lightning arc jumps over to the next creature. */
-    private static final double ARC_REACH = 5;
+    static double ARC_REACH = 5;
 
     private ToolEffects() {
     }

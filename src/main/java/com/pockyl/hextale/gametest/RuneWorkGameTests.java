@@ -318,6 +318,25 @@ public final class RuneWorkGameTests {
         helper.succeed();
     }
 
+    /** Pack patch: the rune tables follow hextale-runes.toml, the book's numbers with them, and back to the defaults. */
+    @HexTest
+    @SuppressWarnings("unchecked")
+    public static void runeNumbersFollowTheConfig(GameTestHelper helper) {
+        var value = (net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<java.util.List<? extends Number>>)
+                com.pockyl.hextale.runework.RuneConfig.SPEC.getValues().get(java.util.List.of("furnace", "moreIngots"));
+        helper.assertTrue(com.pockyl.hextale.runework.FurnaceRune.MORE_INGOTS[2] == 0.35F, "the default stays as written");
+        value.set(java.util.List.of(0.0, 0.1, 0.5, 0.5));
+        com.pockyl.hextale.runework.RuneConfig.apply();
+        String shown = com.pockyl.hextale.runework.FurnaceRune.FORGE.amountText(3);
+        float three = com.pockyl.hextale.runework.FurnaceRune.MORE_INGOTS[2];
+        value.set(value.getDefault());
+        com.pockyl.hextale.runework.RuneConfig.apply();
+        helper.assertTrue(three == 0.5F && shown.equals("50%"), "three stars follow the config, got " + three + " / " + shown);
+        helper.assertTrue(com.pockyl.hextale.runework.FurnaceRune.MORE_INGOTS[2] == 0.35F, "and go back to the default");
+        helper.assertTrue(com.pockyl.hextale.runework.RuneConfig.size() == 266, "every table has its entry: " + com.pockyl.hextale.runework.RuneConfig.size());
+        helper.succeed();
+    }
+
     /** A rune works with its stars; the retired Lens left on an old pickaxe is dropped when the runes are read. */
     @HexTest
     public static void aRuneWorksWithItsStars(GameTestHelper helper) {
