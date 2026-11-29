@@ -1,0 +1,51 @@
+# Proposed pack values for config/hextale-runes.toml (not applied). Only the changed keys; merge into the generated file.
+# Ladder: furnace 1.00x, steam 1.33x, LV 1.5x, MV 2x, HV 3.33x, EV 4x (cap). Rune strength ignores the tool's tier, so
+# each value is tuned for the earliest holder that takes it: Hex Furnace (M1, 3 runes), runed pickaxe (1 rune),
+# refined (2), radiant (3, M4), Hex Foundry (M4). Magic stays below tech.
+
+[pickaxe]
+	# Fertility adds Fortune levels on top of an enchanted Fortune (III + III = VI, ~3.6x raw ore): +1 at most.
+	fortune = [1, 1, 1, 1]
+	# Forge multiplies every ore drop after Fortune: at most +15 %.
+	rich = [0.05, 0.1, 0.15, 0.15]
+	# In-field smelting is a convenience; extra piece at most 20 % (steam rung 1.33x).
+	smeltBonus = [0.0, 0.1, 0.2, 0.2]
+	# Gemstone: rarer, and never diamonds (the rune cannot see the tool tier); emeralds only from 2 stars.
+	gems = [0.005, 0.01, 0.015, 0.015]
+	gemTable1 = [70, 30, 0, 0]
+	gemTable2 = [60, 30, 10, 0]
+	gemTable3 = [50, 30, 20, 0]
+	gemTable4 = [50, 30, 20, 0]
+
+[furnace]
+	# M1 holder: 3 stars = the steam rung (1.33x), never above.
+	moreIngots = [0.1, 0.2, 0.33, 0.33]
+
+[foundry]
+	# M4 holder: 3 stars = the LV rung (1.5x), below the MV/HV machines.
+	moreIngots = [0.2, 0.35, 0.5, 0.5]
+	# Stone, sand and gravel -> iron/copper/gold nuggets: a trickle, not an ore-free metal farm.
+	nugget = [0.01, 0.02, 0.03, 0.03]
+
+[sawmill]
+	# A golden apple per felled tree at 3-9 % automates golden apples; 0.5-2 %.
+	golden = [0.005, 0.01, 0.02, 0.02]
+
+[bulwark]
+	soak = [0.2, 0.25, 0.3, 0.35]
+	maxSoak = [2.0, 3.0, 4.0, 5.0]
+
+[tendrilDagger]
+	offHand = [2.0, 2.5, 3.0, 3.5]
+	offHandChance = [0.2, 0.25, 0.3, 0.35]
+
+[strikeGauntlet]
+	pathDamage = [5.0, 8.0, 11.0]
+	waveDamage = [4.0, 6.0, 9.0]
+
+[clothes]
+	speed = [0.05, 0.08, 0.12, 0.15]
+	mirageCooldown = [2400, 1800, 1200, 900]
+
+[misc.strikeGauntlet]
+	areaDamage = 5.0
