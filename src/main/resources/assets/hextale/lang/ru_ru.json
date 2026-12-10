@@ -1156,7 +1156,7 @@
   "item.hextale.research_notes.read": "Используйте, чтобы прочитать: потом это можно будет сделать",
   "item.hextale.research_notes.known": "«%s» вы уже исследовали. Записи можно отдать другому исследователю.",
   "item.hextale.research_notes.learned": "Исследовано: %s. Теперь это можно сделать.",
-  "item.hextale.research_notes.rune": "Между строк записей набросана руна: %s",
+  "item.hextale.research_notes.rune": "Между строк записей набросана руна: %s. Прочтите рунный свиток, чтобы выучить её.",
   "research.hextale.locked": "Сначала исследуйте «%s» за столом исследователя",
   "research.hextale.locked_lab": "Сначала исследуйте «%s» за лабораторным столом",
   "hextale.protected": "Под защитой: это место принадлежит другому",

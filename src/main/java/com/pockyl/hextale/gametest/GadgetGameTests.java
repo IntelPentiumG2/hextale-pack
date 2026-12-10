@@ -272,6 +272,22 @@ public final class GadgetGameTests {
         helper.succeed();
     }
 
+    /** Folding a creature into the last empty flask in hand leaves the full flask in that hand (server's real click path). */
+    @HexTest(padding = 2)
+    public static void theLastSoulFlaskStaysInHand(GameTestHelper helper) {
+        net.minecraft.server.level.ServerPlayer player = MockPlayers.inLevel(helper);
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        net.minecraft.world.entity.animal.pig.Pig pig = helper.spawn(net.minecraft.world.entity.EntityType.PIG, new BlockPos(1, 2, 1));
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
+                new net.minecraft.world.item.ItemStack(com.pockyl.hextale.registry.ModItems.SOUL_FLASK.get()));
+        player.interactOn(pig, net.minecraft.world.InteractionHand.MAIN_HAND, pig.position());
+        net.minecraft.world.item.ItemStack held = player.getMainHandItem();
+        helper.assertTrue(held.is(com.pockyl.hextale.registry.ModItems.SOUL_FLASK.get())
+                && held.has(com.pockyl.hextale.registry.ModDataComponents.SOUL.get()), "the full flask is in hand: " + held);
+        player.discard();
+        helper.succeed();
+    }
+
     /**
      * A Slumber flask lets a hostile creature out asleep: no AI (so not even an archer aims), and it always wakes again
      * by itself when the time is up.

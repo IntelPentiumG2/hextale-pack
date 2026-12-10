@@ -111,19 +111,23 @@ public class SoulFlaskItem extends Item {
                 player.sendOverlayMessage(Component.translatable("item.hextale.soul_flask.too_heavy"));
                 return InteractionResult.FAIL;
             }
-            ItemStack full = stack.copyWithCount(1);
-            full.set(ModDataComponents.SOUL.get(), soul);
             Vec3 at = target.position();
             runes(level, at.add(0, target.getBbHeight() / 2, 0), target.getBbWidth(), target.getBbHeight());
             com.pockyl.hextale.network.EssenceFxPayload.pour(level, at.add(0, target.getBbHeight() / 2, 0),
                     com.pockyl.hextale.network.EssenceFxPayload.hand(player), ModParticles.HEXTECH, 12);
             level.playSound(null, at.x, at.y, at.z, ModSounds.ESSENCE_DRAW.get(), SoundSource.PLAYERS, 0.8F, 1.2F);
             target.discard();
-            stack.shrink(1);
-            if (stack.isEmpty()) {
-                player.setItemInHand(hand, full);
-            } else if (!player.getInventory().add(full)) {
-                player.drop(full, false);
+            if (stack.getCount() == 1) {
+                // The last flask is filled in place: an emptied held stack is cleared by Player.interactOn after
+                // interactLivingEntity returns, which deleted a full flask set into that hand.
+                stack.set(ModDataComponents.SOUL.get(), soul);
+            } else {
+                ItemStack full = stack.copyWithCount(1);
+                full.set(ModDataComponents.SOUL.get(), soul);
+                stack.shrink(1);
+                if (!player.getInventory().add(full)) {
+                    player.drop(full, false);
+                }
             }
         }
         return InteractionResult.SUCCESS;
