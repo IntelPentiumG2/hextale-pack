@@ -206,7 +206,9 @@ public final class GadgetGameTests {
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         net.minecraft.world.item.ItemStack notes = com.pockyl.hextale.item.ResearchNotesItem.of(com.pockyl.hextale.research.ResearchTopics.LEVITATION_PLATE);
         player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, notes);
-        notes.use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        // The server's own right-click path: it clears the emptied hand slot after use(), where a scroll added to the
+        // inventory used to land (the held slot is the first free one here), so the scroll was lost.
+        player.gameMode.useItem(player, helper.getLevel(), notes, net.minecraft.world.InteractionHand.MAIN_HAND);
         net.minecraft.world.item.ItemStack scroll = net.minecraft.world.item.ItemStack.EMPTY;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             if (player.getInventory().getItem(i).is(com.pockyl.hextale.registry.ModItems.RUNE_SCROLL.get())) {

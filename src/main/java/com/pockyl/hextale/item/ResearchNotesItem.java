@@ -123,17 +123,22 @@ public class ResearchNotesItem extends Item {
             stack.consume(1, player);
             serverPlayer.sendOverlayMessage(Component.translatable("item.hextale.research_notes.learned", name));
             ItemStack scroll = runeFor(serverPlayer, topic);
+            level.playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 0.9F);
+            level.playSound(null, player.blockPosition(), ModSounds.RUNE_LEARN.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
             if (!scroll.isEmpty()) {
                 ComplexRune rune = scroll.get(ModDataComponents.RUNE.get());
                 RuneFxPayload.send(serverPlayer.level(), RuneFxPayload.learn(serverPlayer, rune, 1));
                 serverPlayer.sendSystemMessage(Component.translatable("item.hextale.research_notes.rune",
                         Component.translatable(rune.translationKey()).withColor(rune.color())));
+                // Last notes used up: the scroll takes their place in the hand. Added to the inventory it could land in
+                // that emptied hand slot, which the server clears after use() returns, and the scroll was lost.
+                if (stack.isEmpty()) {
+                    return InteractionResult.SUCCESS.heldItemTransformedTo(scroll);
+                }
                 if (!player.getInventory().add(scroll)) {
                     player.drop(scroll, false);
                 }
             }
-            level.playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 0.9F);
-            level.playSound(null, player.blockPosition(), ModSounds.RUNE_LEARN.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
         }
         return InteractionResult.SUCCESS;
     }
