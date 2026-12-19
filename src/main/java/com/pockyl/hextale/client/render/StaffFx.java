@@ -313,7 +313,7 @@ public final class StaffFx {
         }
         LevelRenderState state = event.getLevelRenderState();
         Vec3 camera = state.cameraRenderState.pos;
-        float partial = state.worldPartialTicks;
+        float partial = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float now = state.gameTime + partial;
         SubmitNodeCollector collector = event.getSubmitNodeCollector();
         PoseStack poseStack = event.getPoseStack();
@@ -399,8 +399,8 @@ public final class StaffFx {
         poseStack.pushPose();
         Vec3 h = head.subtract(camera);
         poseStack.translate(h.x, h.y, h.z);
-        poseStack.rotate(facing(dir));
-        poseStack.rotate(com.mojang.math.Axis.ZP.rotation(now * 0.35F));
+        poseStack.mulPose(facing(dir));
+        poseStack.mulPose(com.mojang.math.Axis.ZP.rotation(now * 0.35F));
         HexFx.hexRing(poseStack, collector, 0.17F, GOLD, 0.8F * fade);
         poseStack.popPose();
     }
@@ -416,7 +416,7 @@ public final class StaffFx {
         float ease = 1 - (1 - t) * (1 - t);
         poseStack.pushPose();
         poseStack.translate(at.x, at.y, at.z);
-        poseStack.rotate(facing(dir));
+        poseStack.mulPose(facing(dir));
         HexFx.hexRing(poseStack, collector, 0.15F + 0.5F * ease, VIOLET, (1 - t) * 0.9F);
         HexFx.hexRing(poseStack, collector, 0.1F + 0.28F * ease, GOLD, (1 - t) * (1 - t) * 0.8F);
         poseStack.popPose();
@@ -478,8 +478,8 @@ public final class StaffFx {
             Vec3 p = from.add(dir.scale(d));
             poseStack.pushPose();
             poseStack.translate(p.x, p.y, p.z);
-            poseStack.rotate(face);
-            poseStack.rotate(com.mojang.math.Axis.ZP.rotation((float) d * 0.6F + age * 0.08F));
+            poseStack.mulPose(face);
+            poseStack.mulPose(com.mojang.math.Axis.ZP.rotation((float) d * 0.6F + age * 0.08F));
             HexFx.hexRing(poseStack, collector, 0.22F + 0.18F * k, GOLD, 0.7F * alpha);
             poseStack.popPose();
         }
@@ -488,7 +488,7 @@ public final class StaffFx {
             float ease = 1 - (1 - b) * (1 - b);
             poseStack.pushPose();
             poseStack.translate(to.x, to.y, to.z);
-            poseStack.rotate(face);
+            poseStack.mulPose(face);
             HexFx.hexRing(poseStack, collector, payload.value() * ease, VIOLET, (1 - b) * 0.9F);
             HexFx.hexRing(poseStack, collector, payload.value() * 0.6F * ease, GOLD, (1 - b) * 0.8F);
             poseStack.popPose();
@@ -523,7 +523,7 @@ public final class StaffFx {
         Vec3 look = holder.getViewVector(partial);
         poseStack.pushPose();
         poseStack.translate(at.x, at.y, at.z);
-        poseStack.rotate(facing(look));
+        poseStack.mulPose(facing(look));
         HexFx.hexRing(poseStack, collector, 0.6F * (1 - t) + 0.12F, GOLD, Mth.sin(Mth.PI * t));
         poseStack.popPose();
     }
@@ -574,7 +574,7 @@ public final class StaffFx {
         Vec3 c = frame.centre().subtract(camera);
         poseStack.pushPose();
         poseStack.translate(c.x, c.y, c.z);
-        poseStack.rotate(frame.turn());
+        poseStack.mulPose(frame.turn());
         poseStack.scale(size, size, size);
         Vector3f pulseAt = hitLocal;
         float pulse = hitGlow;
@@ -662,7 +662,7 @@ public final class StaffFx {
         Vec3 c = frame.centre().subtract(camera);
         poseStack.pushPose();
         poseStack.translate(c.x, c.y, c.z);
-        poseStack.rotate(frame.turn());
+        poseStack.mulPose(frame.turn());
         float ease = 1 - (1 - t) * (1 - t);
         collector.submitCustomGeometry(poseStack, HexGlow.TYPE, (pose, consumer) -> {
             for (int i = 0; i < CELLS.length; i++) {

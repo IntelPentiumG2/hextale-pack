@@ -258,7 +258,7 @@ public final class RiftStaff {
         DamageSource source = source(level, player);
         for (LivingEntity entity : struck) {
             // The lance lands in full even on a creature a bolt has just stung.
-            entity.damageCooldownTime = 0;
+            entity.invulnerableTime = 0;
             entity.hurtServer(level, source, LANCE_DAMAGE);
             entity.setDeltaMovement(entity.getDeltaMovement().add(dir.x * 0.5, 0.15, dir.z * 0.5));
             entity.needsSync = true;

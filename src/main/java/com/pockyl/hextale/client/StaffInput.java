@@ -40,7 +40,7 @@ public final class StaffInput {
     private static void tick() {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
-        if (player == null || minecraft.gui.screen() != null || !minecraft.options.keyAttack.isDown() || !RiftStaff.is(player.getMainHandItem())) {
+        if (player == null || minecraft.screen != null || !minecraft.options.keyAttack.isDown() || !RiftStaff.is(player.getMainHandItem())) {
             return;
         }
         tryCast(player);
@@ -51,7 +51,7 @@ public final class StaffInput {
             return;
         }
         player.resetAttackStrengthTicker();
-        player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
+        player.swing(InteractionHand.MAIN_HAND, true);
         ClientPacketDistributor.sendToServer(StaffCastPayload.INSTANCE);
     }
 }

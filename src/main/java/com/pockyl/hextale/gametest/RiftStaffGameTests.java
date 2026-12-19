@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -34,7 +34,7 @@ public final class RiftStaffGameTests {
     @HexTest(maxTicks = 60, setupTicks = 20)
     public static void aBoltHurtsWhatItMeets(GameTestHelper helper) {
         ServerPlayer player = caster(helper);
-        Mob target = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(1, 2, 6));
+        Mob target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 2, 6));
         helper.assertTrue(RiftStaff.cast(player), "the first cast goes");
         helper.assertFalse(RiftStaff.cast(player), "the next waits for the staff's rhythm");
         ItemStack staff = player.getMainHandItem();
@@ -47,8 +47,8 @@ public final class RiftStaffGameTests {
     public static void theThirdCastIsALanceThroughTheLine(GameTestHelper helper) {
         ServerPlayer player = caster(helper);
         player.getMainHandItem().set(ModDataComponents.STAFF_CHARGE.get(), RiftStaff.LANCE_AFTER);
-        Mob near = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(1, 2, 4));
-        Mob far = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(1, 2, 7));
+        Mob near = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 2, 4));
+        Mob far = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 2, 7));
         helper.assertTrue(RiftStaff.cast(player), "the lance goes");
         helper.assertTrue(near.getMaxHealth() - near.getHealth() >= 10 && far.getMaxHealth() - far.getHealth() >= 10,
                 "both zombies in the line are hurt hard: " + near.getHealth() + ", " + far.getHealth());
@@ -59,8 +59,8 @@ public final class RiftStaffGameTests {
     /** A raised ward stops a blow from the front, spends what it stopped and counts the blow towards the lance. */
     @HexTest(maxTicks = 40)
     public static void theWardStopsAndSpends(GameTestHelper helper) {
-        Mob holder = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(1, 2, 1));
-        Mob striker = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(1, 2, 3));
+        Mob holder = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
+        Mob striker = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 2, 3));
         raise(holder);
         helper.runAfterDelay(5, () -> {
             helper.assertTrue(holder.isBlocking(), "the ward is up");
@@ -77,8 +77,8 @@ public final class RiftStaffGameTests {
     /** A blow bigger than what is left gets the rest through and breaks the ward; lowered and left alone, it heals. */
     @HexTest(maxTicks = 200)
     public static void theWardBreaksAndHeals(GameTestHelper helper) {
-        Mob holder = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(1, 2, 1));
-        Mob striker = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(1, 2, 3));
+        Mob holder = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
+        Mob striker = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 2, 3));
         ItemStack staff = raise(holder);
         staff.set(ModDataComponents.STAFF_WARD.get(), RiftStaff.WARD_MAX - 3);
         helper.runAfterDelay(5, () -> {
